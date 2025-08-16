@@ -2,10 +2,15 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
-vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(vim.lsp.diagnostic.on_publish_diagnostics, {
-  virtual_text = false,
+-- Show diagnostics
+vim.diagnostic.config({
+  virtual_text = false, -- disable inline diagnostics
+  signs = true, -- keep signs in the gutter
+  underline = true, -- underline offending code
+  update_in_insert = false,
+  severity_sort = true,
 })
-
 vim.o.guifont = "Maple Mono NF:h14"
 
-vim.api.nvim_set_option("clipboard", "unnamedplus")
+-- Not copy to system clipboard
+vim.opt.clipboard = ""
